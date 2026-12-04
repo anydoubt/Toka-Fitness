@@ -10,13 +10,84 @@
         <link rel="icon" type="image/png" href="Toka Fitness logo.png">
 
         <STYLE>
-            
+
+
+            .header h1{
+                font-size: 45px;
+                font-family:"Arial Narrow", sans-serif;
+                position:absolute;
+                font-weight:100;
+                top:0px;
+                left:120px;
+                background:linear-gradient(
+                    to bottom,
+                    #730202,
+                    #9A6868
+                    );
+
+                    -webkit-background-clip: text;
+                    -webkit-text-fill-color:transparent;
+            }
+
+            .header img{
+                width:80px;
+                height:auto;
+                position:absolute;
+                top:10px;
+                left:10px;
+            }
+
+            .header ul{
+                position:absolute;
+                display:flex;
+                gap:25px;
+                top:30px;
+                right:80px;
+                list-style: none;
+            }
+
+            .header ul li a {
+                font-size: 25px;
+                font-family:"Arial Narrow", sans-serif;
+                color:#730202;
+                text-decoration:none;
+                font-weight:400;
+            }
+
+            .header ul li a:hover{
+                font-size:27px;
+            }
+
+            .header{
+                position:sticky; /*header stays at the top*/
+                z-index:1000;
+                /*border-bottom: 1px solid #d3d3d3;*/
+            }
+
+            .membershipPlans{
+                position:absolute;
+                top:100px;
+                left:20px;
+                
+            }
+
+            .membershipPlans h2{
+                position:absolute;
+                top:180px;
+                left:50px;
+                font-family:"Arial Narrow", sans-serif;
+                font-size:25px;
+                font-weight:normal;
+                color:#730202;
+            }
+
+
         </STYLE>
 
     </head>
 
     <body>
-        <div class="navigation">
+        <div class="header">
             <h1> TOKA FITNESS</h1>
             <img src="Toka Fitness logo.png">
 
@@ -30,6 +101,62 @@
                 </ul>
             </nav>
         </div>
+
+        <div class="membershipPlans">
+            <h2> Membership Plans</h2>
+            <div class="plan">
+                <h2>STANDARD</h2>
+                <h3> £25 p/m <i>or</i> £300 p/y</h3>
+                <ul>
+                    <li> 70 hours gym access p/w</li>
+                    <li>Access to equipment</li>
+                    <li>Acess to showers</li>
+                    <li>Individual small locker</li>
+                </ul>
+                <img src="standard-icons.PNG">
+            </div>
+
+            <div class="plan">
+                <h2>PREMIUM</h2>
+                <h3>£50 p/m or £600 p/y</h3>
+                <ul>
+                    <li>120 hours gym access p/w</li>
+                    <li>Access to equipment</li>
+                    <li>Access to showers</li>
+                    <li>Group classes</li>
+                    <li>Individual medium locker</li>
+                </ul>
+                <img src="premium-icons.PNG">
+            </div>
+
+            <div class="plan">
+                <h2>ULTIMATE</h2>
+                <H3>£80 p/m or £960 p/y</H3>
+                <ul>
+                    <li>168 hours gym access p/w</li>
+                    <li>Access to equipment</li>
+                    <li>Access to showers</li>
+                    <li>Group classes</li>
+                    <li>Personal trainer</li>
+                    <li>Individual large locker</li>
+                    <li>Personalised diet plan</li>
+                </ul>
+                <img src="ultimate-icons.PNG">
+            </div>
+        </div>
+
+        <div class="comparingPlans">
+        </div>
+
+        <div class="signingExistingPlan">
+        </div>
+
+        <div class="joinPlan">
+        </div>
+
+        <div class="confirmationEmail"></div>
+
+        <div class="footer"></div>
 
     </body>
 
