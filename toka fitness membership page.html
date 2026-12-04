@@ -10,7 +10,10 @@
         <link rel="icon" type="image/png" href="Toka Fitness logo.png">
 
         <STYLE>
-
+            body{
+                margin:0;
+                padding:0;
+            }
 
             .header h1{
                 font-size: 45px;
@@ -31,6 +34,14 @@
 
             .header img{
                 width:80px;
+                height:auto;
+                position:absolute;
+                top:10px;
+                left:10px;
+            }
+
+            .header img:hover{
+                width:90px;
                 height:auto;
                 position:absolute;
                 top:10px;
@@ -63,25 +74,152 @@
                 z-index:1000;
                 /*border-bottom: 1px solid #d3d3d3;*/
             }
-
-            .membershipPlans{
-                position:absolute;
-                top:100px;
-                left:20px;
-                
-            }
+            
 
             .membershipPlans h2{
                 position:absolute;
-                top:180px;
-                left:50px;
-                font-family:"Arial Narrow", sans-serif;
-                font-size:25px;
-                font-weight:normal;
+                top:150px;
+                left:30px;
                 color:#730202;
+                font-family: "Arial Narrow", sans-serif;
+            }
+
+            .standardPlan{
+                position:absolute;
+                top:260px;
+                left:150px;
+                width:250px;
+                height:350px;
+                background-color:white;
+                border:2px solid #730202;
+                border-radius:30px;
+                padding:20px;
             }
 
 
+
+            .standardPlan p{
+                color:#730202;
+                font-size:22px;
+                font-family:"Arial Narrow", sans-serif;
+                text-align:center;
+            }
+
+            .standardPlan h3{
+                color:#730202;
+                font-size:25px;
+                font-family:"Arial Narrow", sans-serif;
+                text-align:center;
+            }
+
+            .standardPlan ul li{
+                color:#404040;
+                font-size:20px;
+                font-family:"Arial Narrow", sans-serif;
+                text-align:left;
+            }
+
+            .standardPlan img{
+                width:150px;
+                height:auto;
+                
+            }
+
+            .premiumPlan{
+                position:absolute;
+                top:260px;
+                left:600px;
+                width:250px;
+                height:350px;
+                background-color:white;
+                border:2px solid #730202;
+                border-radius:30px;
+                padding:20px;
+            }
+
+            .premiumPlan p{
+                color:#730202;
+                font-size:22px;
+                font-family:"Arial Narrow", sans-serif;
+                text-align:center;
+            }
+
+            .premiumPlan h3{
+                color:#730202;
+                font-size:25px;
+                font-family:"Arial Narrow", sans-serif;
+                text-align:center;
+            }
+
+            .premiumPlan ul li{
+                color:#404040;
+                font-size:20px;
+                font-family:"Arial Narrow", sans-serif;
+                text-align:left;
+            }
+
+            .premiumPlan img{
+                width:200px;
+                height:auto;
+            }
+
+            .ultimatePlan{
+                position:absolute;
+                top:260px;
+                left:1050px;
+                width:250px;
+                height:350px;
+                background-color:white;
+                border:2px solid #730202;
+                border-radius:30px;
+                padding:20px;
+            }
+
+            .ultimatePlan p{
+                color:#730202;
+                font-size:22px;
+                font-family:"Arial Narrow", sans-serif;
+                text-align:center;
+            }
+
+            .ultimatePlan h3{
+                color:#730202;
+                font-size:25px;
+                font-family:"Arial Narrow", sans-serif;
+                text-align:center;
+            }
+
+            .ultimatePlan ul li{
+                color:#404040;
+                font-size:20px;
+                font-family:"Arial Narrow", sans-serif;
+                text-align:left;
+            }
+
+            .ultimatePlan img{
+                width:200px;
+                height:auto;
+            }
+
+
+
+            .comparingPlans h2{
+                color:#730202;
+                font-family: "Arial Narrow", sans-serif;
+                position:absolute;
+                top:750px;
+                left:50px;
+            }
+
+            .comparingPlans table{
+                position:absolute;
+                top:850px;
+                left:100px;
+            }
+
+            .tableHeader{
+                color:#730202;
+            }
         </STYLE>
 
     </head>
@@ -101,63 +239,167 @@
                 </ul>
             </nav>
         </div>
+        
 
-        <div class="membershipPlans">
-            <h2> Membership Plans</h2>
-            <div class="plan">
-                <h2>STANDARD</h2>
-                <h3> £25 p/m <i>or</i> £300 p/y</h3>
-                <ul>
-                    <li> 70 hours gym access p/w</li>
-                    <li>Access to equipment</li>
-                    <li>Acess to showers</li>
-                    <li>Individual small locker</li>
-                </ul>
-                <img src="standard-icons.PNG">
+        <div class="mainContent">
+            <div class="membershipPlans">
+                <h2> Membership Plans</h2>
+                <div class="standardPlan">
+                    <p>STANDARD</p>
+                    <h3> £25 p/m <i>or</i> £300 p/y</h3>
+                    <ul>
+                        <li> 70 hours gym access p/w</li>
+                        <li>Access to equipment</li>
+                        <li>Acess to showers</li>
+                        <li>Individual small locker</li>
+                    </ul>
+                    <img src="standard-icons.PNG">
+                </div>
+
+                
+                <div class="premiumPlan">
+                    <p>PREMIUM</p>
+                    <h3>£50 p/m or £600 p/y</h3>
+                    <ul>
+                        <li>120 hours gym access p/w</li>
+                        <li>Access to equipment</li>
+                        <li>Access to showers</li>
+                        <li>Group classes</li>
+                        <li>Individual medium locker</li>
+                    </ul>
+                    <img src="premium-icons.PNG">
+                </div>
+                
+                
+                <div class="ultimatePlan">
+                    <p>ULTIMATE</p>
+                    <H3>£80 p/m or £960 p/y</H3>
+                    <ul>
+                        <li>168 hours gym access p/w</li>
+                        <li>Access to equipment</li>
+                        <li>Access to showers</li>
+                        <li>Group classes</li>
+                        <li>Personal trainer</li>
+                        <li>Individual large locker</li>
+                        <li>Personalised diet plan</li>
+                    </ul>
+                    <img src="ultimate-icons.PNG">
+                </div>
+            </div>
+            
+
+            <div class="comparingPlans">
+                <h2>Comparing Plans</h2>
+                <table>
+                    <tr>
+                        <div class="tableHeader">
+                            <th>Benefits</th>
+                            <th>Standard</th>
+                            <th>Premium</th>
+                            <th>Ultimate</th>
+                        </div>
+                    </tr>
+                        
+                    <tr>
+                        <td>Price per month</td>
+                        <td>£25</td>
+                        <td>£50</td>
+                        <td>£80</td>
+                    </tr>
+
+                    <tr>
+                        <td>Price per year</td>
+                        <td>£300</td>
+                        <td>£600</td>
+                        <td>£960</td>
+                    </tr>
+
+                    <tr>
+                        <td>Gym access per week</td>
+                        <td>70 hours</td>
+                        <td>120 hours</td>
+                        <td>168 hours</td>
+                    </tr>
+
+                    <tr>
+                        <td>Group classes</td>
+                        <td><img src="x.png"></td>
+                        <td><img src="tick.png"></td>
+                        <td><img src="tick.png"></td>
+                    </tr>
+
+                    <tr>
+                        <td>Personal training</td>
+                        <td><img src="x.png"></td>
+                        <td><img src="x.png"></td>
+                        <td><img src="tick.png"></td>
+                    </tr>
+
+                    <tr>
+                        <td>Locker</td>
+                        <td><img src="tick.png"></td>
+                        <td><img src="tick.png"></td>
+                        <td><img src="tick.png"></td>
+                    </tr>
+
+                    <tr>
+                        <td>Personalised diet plan</td>
+                        <td><img src="x.png"></td>
+                        <td><img src="x.png"></td>
+                        <td><img src="tick.png"></td>
+                    </tr>
+                </table>
             </div>
 
-            <div class="plan">
-                <h2>PREMIUM</h2>
-                <h3>£50 p/m or £600 p/y</h3>
-                <ul>
-                    <li>120 hours gym access p/w</li>
-                    <li>Access to equipment</li>
-                    <li>Access to showers</li>
-                    <li>Group classes</li>
-                    <li>Individual medium locker</li>
-                </ul>
-                <img src="premium-icons.PNG">
+
+            <!--
+            <div class="signingExistingPlan">
+                <h2>Sign in to view your plan</h2>
+                <input type="email" placeholder="Enter email...">
+                <input type="text" placeholder="Enter password...">
+                <button id="signInButton">Submit</button>
             </div>
+            -->
 
-            <div class="plan">
-                <h2>ULTIMATE</h2>
-                <H3>£80 p/m or £960 p/y</H3>
-                <ul>
-                    <li>168 hours gym access p/w</li>
-                    <li>Access to equipment</li>
-                    <li>Access to showers</li>
-                    <li>Group classes</li>
-                    <li>Personal trainer</li>
-                    <li>Individual large locker</li>
-                    <li>Personalised diet plan</li>
-                </ul>
-                <img src="ultimate-icons.PNG">
+            <!--
+            <div class="joinPlan">
+                <h2>Become a member of Toka Fitness! Join now to become part of our community.</h2>
+                <input type="text" placeholder="Enter forename...">
+                <input type="text" placeholder="Enter surname...">
+                <input type="email" placeholder="Enter email...">
+                <input type="text" placeholder="Enter phone number...">
+                <input type="password" placeholder="Enter password...">
+                <input type="radio" placeholder="Standard Plan">
+                <input type="radio" placeholder="Premium Plan">
+                <input type="radio" placeholder="Ultimate Plan">
+                <input type="radio" placeholder="Recieve emails about updates and new offers">
+
+                <div class="yourPlan">
+                    <p>Selected:</p>
+                    <p>£ p/m |£ p/y</p>
+                    <p>Renewal date:</p>
+                </div>
+
+                <input type="submit" placeholder="Submit">
             </div>
+            -->
+
+            <!--
+            <div class="confirmationEmail">
+                <h4>Thank you, you are now a member!</h4>
+                <p>We have sent a confirmation email with your plan details.</p>
+                <input type="button" placeholder="Go back to Home">
+            </div>
+            -->
+
+            <!--
+            <div class="footer">
+                <img src="Toka Fitness logo.png">
+                <h1>TOKA FITNESS</h1>
+                <p>© 2026 Toka Fitness Ltd.</p>
+            </div>
+            -->
         </div>
-
-        <div class="comparingPlans">
-        </div>
-
-        <div class="signingExistingPlan">
-        </div>
-
-        <div class="joinPlan">
-        </div>
-
-        <div class="confirmationEmail"></div>
-
-        <div class="footer"></div>
-
     </body>
 
 </html>
