@@ -4,7 +4,7 @@
         <meta charset="UTF-8">
         <meta name="author" content="Zara Hussain, software development student">
         <meta name="description" content="Toka Fitness membership page">   
-        <meta name="viewport" content="width=device-width" initial-scale="1.0"> <!-- initial scale is the initial zoom level when the page loads-->
+        <meta name="viewport" content="width=device-width initial-scale=1.0"> <!-- initial scale is the initial zoom level when the page loads-->
 
         <title> Toka Fitness | Memberships</title>
         <link rel="icon" type="image/png" href="Toka Fitness logo.png">
@@ -13,6 +13,82 @@
             body{
                 margin:0;
                 padding:0;
+                height:2000px;
+            }
+
+            header{
+                display:flex;
+                justify-content: space-between;
+                align-items: flex-start;
+                padding:15px 25px;
+                position:sticky;/*header stays at top when scrolling*/
+                top:0; /*tells it to stick to the very top of the screen*/
+                background:white;/*page content doesnt show when you scroll*/
+                z-index:1000;/*header is on top of everything*/
+                border-bottom:2px solid #d3d3d3;
+            }
+
+            .tokaBrand{
+                display:flex;
+                align-items:center;
+                gap:20px;
+            }
+
+            .tokaBrand img{
+                width:100px;
+                height:auto;
+            }
+
+            .tokaBrand img:hover{
+                transform:scale(1.1);
+            }
+
+            .tokaBrand h1{
+                font-size:40px;
+                font-family:"Arial Narrow", sans-serif;
+                font-weight:100;
+                background:linear-gradient(
+                    to bottom,
+                    #730202,
+                    #9A6868);
+
+                    -webkit-background-clip: text;
+                    -webkit-text-fill-color: transparent;
+            }
+
+            header ul{
+                display:flex;
+                gap: 30px;
+                list-style: none;
+                padding:20px 5px;
+            }
+
+            header ul li{
+                font-size:25px;
+                font-family: "Arial Narrow", sans-serif;
+                font-weight:100;
+            }
+
+            header ul li a{
+                text-decoration:none;
+                color:#730202;
+                display:inline-block;
+            }
+
+            header ul li a:hover{
+                transform:scale(1.1);
+            }
+
+            .heroImage img{
+                width:100%;/*so that it streches across the entire screen*/
+                height:580px;
+                object-fit: cover;/*crops the image a bit so that it fits*/
+                display:block;/*this removes a small gap that appears under images*/
+            }
+
+            /*
+            .header{
+
             }
 
             .header h1{
@@ -70,11 +146,18 @@
             }
 
             .header{
-                position:sticky; /*header stays at the top*/
+                position:sticky; header stays at the top
                 z-index:1000;
-                /*border-bottom: 1px solid #d3d3d3;*/
+                border-bottom: 1px solid #d3d3d3;
             }
-            
+            */
+
+            /*
+            .membershipPlans{
+                display:flex;
+                justify-content: space-around;
+                gap:50px;
+            }
 
             .membershipPlans h2{
                 position:absolute;
@@ -85,9 +168,6 @@
             }
 
             .standardPlan{
-                position:absolute;
-                top:260px;
-                left:150px;
                 width:250px;
                 height:350px;
                 background-color:white;
@@ -220,14 +300,17 @@
             .tableHeader{
                 color:#730202;
             }
+        */
         </STYLE>
 
     </head>
 
     <body>
-        <div class="header">
+        <header>
+            <div class="tokaBrand">
+            <img src="Toka Fitness logo.png" alt="toka fitness logo">
             <h1> TOKA FITNESS</h1>
-            <img src="Toka Fitness logo.png">
+            </div>
 
             <nav>
                 <ul>
@@ -238,10 +321,14 @@
                     <li><a href="toka fitness contact page.html">CONTACT</a></li>
                 </ul>
             </nav>
-        </div>
-        
+        </header>
 
-        <div class="mainContent">
+        <section class="heroImage">
+            <img src="fitness gym.png" alt="An image of a fitness image">
+        </section>
+
+        <!--
+        <section>
             <div class="membershipPlans">
                 <h2> Membership Plans</h2>
                 <div class="standardPlan">
@@ -255,7 +342,7 @@
                     </ul>
                     <img src="standard-icons.PNG">
                 </div>
-
+        
                 
                 <div class="premiumPlan">
                     <p>PREMIUM</p>
@@ -286,8 +373,11 @@
                     <img src="ultimate-icons.PNG">
                 </div>
             </div>
-            
+        </section>
+        -->
 
+        <!--
+        <section>
             <div class="comparingPlans">
                 <h2>Comparing Plans</h2>
                 <table>
@@ -350,18 +440,21 @@
                     </tr>
                 </table>
             </div>
-
-
+        </section>
+        -->
             <!--
+        <section>
             <div class="signingExistingPlan">
                 <h2>Sign in to view your plan</h2>
                 <input type="email" placeholder="Enter email...">
                 <input type="text" placeholder="Enter password...">
                 <button id="signInButton">Submit</button>
             </div>
+        </section>
             -->
 
             <!--
+        <section>
             <div class="joinPlan">
                 <h2>Become a member of Toka Fitness! Join now to become part of our community.</h2>
                 <input type="text" placeholder="Enter forename...">
@@ -382,24 +475,29 @@
 
                 <input type="submit" placeholder="Submit">
             </div>
+        </section>
             -->
 
             <!--
-            <div class="confirmationEmail">
-                <h4>Thank you, you are now a member!</h4>
-                <p>We have sent a confirmation email with your plan details.</p>
-                <input type="button" placeholder="Go back to Home">
-            </div>
+            <section>
+                <div class="confirmationEmail">
+                    <h4>Thank you, you are now a member!</h4>
+                    <p>We have sent a confirmation email with your plan details.</p>
+                    <input type="button" placeholder="Go back to Home">
+                </div>
+            </section>
             -->
 
             <!--
-            <div class="footer">
-                <img src="Toka Fitness logo.png">
-                <h1>TOKA FITNESS</h1>
-                <p>© 2026 Toka Fitness Ltd.</p>
-            </div>
+            <section>
+                <div class="footer">
+                    <img src="Toka Fitness logo.png">
+                    <h1>TOKA FITNESS</h1>
+                    <p>© 2026 Toka Fitness Ltd.</p>
+                </div>
+            </section>
             -->
-        </div>
+        
     </body>
 
 </html>
