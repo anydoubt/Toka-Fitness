@@ -86,6 +86,148 @@
                 display:block;/*this removes a small gap that appears under images*/
             }
 
+            .membershipPlans h2{
+                font-family: "Arial Narrow", sans-serif;
+                color:#730202;
+                font-size:25px;
+                padding: 10px 60px;
+                font-weight:normal;
+            }
+
+            .planCards{
+                display:flex;
+                justify-content: center;
+                align-items: center;
+                gap:100px;
+                padding:10px 0;   
+            }
+
+            .standardPlan{
+                width:250px;
+                height:350px;
+                background-color: white;
+                border:2px solid #730202;
+                border-radius: 40px;
+                padding:20px;
+                box-shadow:8px 8px 8px rgba(0,0,0,0.25);/*8px is the blur, 4px's how far the shadow shifts right and down 0.25 is black at 25% opacity*/
+            }
+
+            .standardPlan:hover{
+                transform:scale(1.04);
+            }
+
+            .standardPlan p{
+                text-align: center;
+                font-family: "Arial Narrow", sans-serif;
+                font-size: 25px;
+                color:#730202;
+            }
+
+            .standardPlan h3{
+                text-align:center;
+                font-family:"Arial Narrow", sans-serif;
+                font-size:23px;
+                color:#730202;
+                font-weight:normal;
+            }
+
+            .standardPlan ul li{
+                text-align: left;
+                color:#404040;
+                font-family:"Arial Narrow", sans-serif;
+                font-size:20px;
+            }
+
+            .standardPlan img{
+                width:160px;
+                height:75px;
+                padding:20px 30px;
+            }
+
+            .premiumPlan{
+                width:250px;
+                height:350px;
+                background-color: white;
+                border:2px solid #730202;
+                border-radius: 40px;
+                padding:20px;
+                box-shadow:8px 8px 8px rgba(0,0,0,0.25);
+            }
+
+            .premiumPlan:hover{
+                transform:scale(1.04);
+            }
+
+            .premiumPlan p{
+                text-align:center;
+                font-family:"Arial Narrow", sans-serif;
+                font-size:25px;
+                color:#730202;
+            }
+
+            .premiumPlan h3{
+                text-align:center;
+                font-family:"Arial Narrow", sans-serif;
+                font-size:23px;
+                color:#730202;
+                font-weight:normal;
+            }
+
+            .premiumPlan ul li{
+                text-align:left;
+                font-family:"Arial Narrow", sans-serif;
+                color:#404040;
+                font-size:20px;
+            }
+
+            .premiumPlan img{
+                width:200px;
+                height:75px;
+                padding:10px 15px;
+            }
+
+            .ultimatePlan{
+                width:250px;
+                height:350px;
+                background-color: white;
+                border:2px solid #730202;
+                border-radius:40px;
+                padding:20px;
+                box-shadow:8px 8px 8px rgba(0,0,0,0.25);
+            }
+
+            .ultimatePlan:hover{
+                transform:scale(1.04);
+            }
+
+            .ultimatePlan p{
+                text-align: center;/*i mean this does nothing but at least i know it lol*/
+                font-family:"Arial Narrow", sans-serif;
+                font-size:25px;
+                color:#730202;
+            }
+
+            .ultimatePlan h3{
+                text-align:center;
+                font-family:"Arial Narrow", sans-serif;
+                font-size:23px;
+                color:#730202;
+                font-weight:normal;
+            }
+
+            .ultimatePlan ul li{
+                text-align:left;
+                font-family:"Arial Narrow", sans-serif;
+                font-size:20px;
+                color:#404040;
+            }
+
+            .ultimatePlan img{
+                width:230px;
+                height:55px;
+                padding:0px 10px;
+            }
+
             /*
             .header{
 
@@ -327,54 +469,55 @@
             <img src="fitness gym.png" alt="An image of a fitness image">
         </section>
 
-        <!--
+
         <section>
             <div class="membershipPlans">
                 <h2> Membership Plans</h2>
-                <div class="standardPlan">
-                    <p>STANDARD</p>
-                    <h3> £25 p/m <i>or</i> £300 p/y</h3>
-                    <ul>
-                        <li> 70 hours gym access p/w</li>
-                        <li>Access to equipment</li>
-                        <li>Acess to showers</li>
-                        <li>Individual small locker</li>
-                    </ul>
-                    <img src="standard-icons.PNG">
-                </div>
-        
-                
-                <div class="premiumPlan">
-                    <p>PREMIUM</p>
-                    <h3>£50 p/m or £600 p/y</h3>
-                    <ul>
-                        <li>120 hours gym access p/w</li>
-                        <li>Access to equipment</li>
-                        <li>Access to showers</li>
-                        <li>Group classes</li>
-                        <li>Individual medium locker</li>
-                    </ul>
-                    <img src="premium-icons.PNG">
-                </div>
-                
-                
-                <div class="ultimatePlan">
-                    <p>ULTIMATE</p>
-                    <H3>£80 p/m or £960 p/y</H3>
-                    <ul>
-                        <li>168 hours gym access p/w</li>
-                        <li>Access to equipment</li>
-                        <li>Access to showers</li>
-                        <li>Group classes</li>
-                        <li>Personal trainer</li>
-                        <li>Individual large locker</li>
-                        <li>Personalised diet plan</li>
-                    </ul>
-                    <img src="ultimate-icons.PNG">
+                <div class="planCards">
+                    <div class="standardPlan">
+                        <p>STANDARD</p>
+                        <h3> £25 p/m <i>or</i> £300 p/y</h3>
+                        <ul>
+                            <li> 70 hours gym access p/w</li>
+                            <li>Access to equipment</li>
+                            <li>Access to showers</li>
+                            <li>Individual small locker</li>
+                        </ul>
+                        <img src="standard-icons.PNG">
+                    </div>
+            
+                    
+                    <div class="premiumPlan">
+                        <p>PREMIUM</p>
+                        <h3>£50 p/m or £600 p/y</h3>
+                        <ul>
+                            <li>120 hours gym access p/w</li>
+                            <li>Access to equipment</li>
+                            <li>Access to showers</li>
+                            <li>Group classes</li>
+                            <li>Individual medium locker</li>
+                        </ul>
+                        <img src="premium-icons.PNG">
+                    </div>
+                    
+                    
+                    <div class="ultimatePlan">
+                        <p>ULTIMATE</p>
+                        <H3>£80 p/m or £960 p/y</H3>
+                        <ul>
+                            <li>168 hours gym access p/w</li>
+                            <li>Access to equipment</li>
+                            <li>Access to showers</li>
+                            <li>Group classes</li>
+                            <li>Personal trainer</li>
+                            <li>Individual large locker</li>
+                            <li>Personalised diet plan</li>
+                        </ul>
+                        <img src="ultimate-icons.PNG">
+                    </div>
                 </div>
             </div>
         </section>
-        -->
 
         <!--
         <section>
