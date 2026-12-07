@@ -4,7 +4,7 @@
         <meta charset="UTF-8">
         <meta name="author" content="Zara Hussain, software development student">
         <meta name="description" content="Toka Fitness membership page">   
-        <meta name="viewport" content="width=device-width initial-scale=1.0"> <!-- initial scale is the initial zoom level when the page loads-->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- initial scale is the initial zoom level when the page loads-->
 
         <title> Toka Fitness | Memberships</title>
         <link rel="icon" type="image/png" href="Toka Fitness logo.png">
@@ -13,7 +13,9 @@
             body{
                 margin:0;
                 padding:0;
-                height:2000px;
+                display:flex;
+                flex-direction: column; /*stacks everything vertically (this and display flex)*/
+                min-height:100vh;/*makes the page at least as tall as the screen (vh means viewport height)*/
             }
 
             header{
@@ -77,6 +79,81 @@
 
             header ul li a:hover{
                 transform:scale(1.1);
+            }
+
+            footer{
+                margin-top:auto;
+                border-top: 2px solid #d3d3d3;
+                padding:20px;
+                /*margin is the empty space outside an element
+                  auto means "i dont know much space there is above me so take all the leftoverspace"
+                  basically it apparently means "push me as far down as theres room for"
+                */
+            }
+
+            footer ul{
+                padding:0;
+                margin:0;
+            }
+
+            .footerBrand{
+                display:flex;
+                justify-content: start;
+                align-items: top;
+            }
+
+            .footerBrand img{
+                display:flex;
+                padding:0 25px;
+                width:80px;
+                height:80px;
+            }
+
+            .footerBrand h2{
+                display:flex;
+                font-family: "Arial Narrow", sans-serif;
+                font-size:30px;
+                font-weight:100;
+                background: linear-gradient(
+                    to bottom,
+                    #730202,
+                    #9A6868);
+
+                    -webkit-background-clip: text;
+                    -webkit-text-fill-color: transparent;
+            }
+
+            .footerCopyright{
+                padding:0 20px;                
+            }
+            
+            .footerTop{
+                display:flex;
+                justify-content: space-between;
+            }
+            
+            .footerInfo{
+                display:flex;
+                padding:20px;
+                padding-right:40px;
+                gap:200px;;
+            }
+
+            .footerInfo p{
+                font-family:"Arial Narrow", sans-serif;
+                font-weight:100;
+                color:#730202;
+                font-size:27px;
+            }
+
+            
+            .footerInfo ul li{
+                font-family:"Arial Narrow", sans-serif;
+                font-size:23px;
+                color:#730202;
+                font-weight:100;
+                list-style:none;
+                
             }
 
             .heroImage img{
@@ -228,221 +305,335 @@
                 padding:0px 10px;
             }
 
-            /*
-            .header{
-
+            .comparingPlans{
+                padding:100px 70px;
             }
-
-            .header h1{
-                font-size: 45px;
-                font-family:"Arial Narrow", sans-serif;
-                position:absolute;
-                font-weight:100;
-                top:0px;
-                left:120px;
-                background:linear-gradient(
-                    to bottom,
-                    #730202,
-                    #9A6868
-                    );
-
-                    -webkit-background-clip: text;
-                    -webkit-text-fill-color:transparent;
-            }
-
-            .header img{
-                width:80px;
-                height:auto;
-                position:absolute;
-                top:10px;
-                left:10px;
-            }
-
-            .header img:hover{
-                width:90px;
-                height:auto;
-                position:absolute;
-                top:10px;
-                left:10px;
-            }
-
-            .header ul{
-                position:absolute;
-                display:flex;
-                gap:25px;
-                top:30px;
-                right:80px;
-                list-style: none;
-            }
-
-            .header ul li a {
-                font-size: 25px;
-                font-family:"Arial Narrow", sans-serif;
-                color:#730202;
-                text-decoration:none;
-                font-weight:400;
-            }
-
-            .header ul li a:hover{
-                font-size:27px;
-            }
-
-            .header{
-                position:sticky; header stays at the top
-                z-index:1000;
-                border-bottom: 1px solid #d3d3d3;
-            }
-            */
-
-            /*
-            .membershipPlans{
-                display:flex;
-                justify-content: space-around;
-                gap:50px;
-            }
-
-            .membershipPlans h2{
-                position:absolute;
-                top:150px;
-                left:30px;
-                color:#730202;
-                font-family: "Arial Narrow", sans-serif;
-            }
-
-            .standardPlan{
-                width:250px;
-                height:350px;
-                background-color:white;
-                border:2px solid #730202;
-                border-radius:30px;
-                padding:20px;
-            }
-
-
-
-            .standardPlan p{
-                color:#730202;
-                font-size:22px;
-                font-family:"Arial Narrow", sans-serif;
-                text-align:center;
-            }
-
-            .standardPlan h3{
-                color:#730202;
-                font-size:25px;
-                font-family:"Arial Narrow", sans-serif;
-                text-align:center;
-            }
-
-            .standardPlan ul li{
-                color:#404040;
-                font-size:20px;
-                font-family:"Arial Narrow", sans-serif;
-                text-align:left;
-            }
-
-            .standardPlan img{
-                width:150px;
-                height:auto;
-                
-            }
-
-            .premiumPlan{
-                position:absolute;
-                top:260px;
-                left:600px;
-                width:250px;
-                height:350px;
-                background-color:white;
-                border:2px solid #730202;
-                border-radius:30px;
-                padding:20px;
-            }
-
-            .premiumPlan p{
-                color:#730202;
-                font-size:22px;
-                font-family:"Arial Narrow", sans-serif;
-                text-align:center;
-            }
-
-            .premiumPlan h3{
-                color:#730202;
-                font-size:25px;
-                font-family:"Arial Narrow", sans-serif;
-                text-align:center;
-            }
-
-            .premiumPlan ul li{
-                color:#404040;
-                font-size:20px;
-                font-family:"Arial Narrow", sans-serif;
-                text-align:left;
-            }
-
-            .premiumPlan img{
-                width:200px;
-                height:auto;
-            }
-
-            .ultimatePlan{
-                position:absolute;
-                top:260px;
-                left:1050px;
-                width:250px;
-                height:350px;
-                background-color:white;
-                border:2px solid #730202;
-                border-radius:30px;
-                padding:20px;
-            }
-
-            .ultimatePlan p{
-                color:#730202;
-                font-size:22px;
-                font-family:"Arial Narrow", sans-serif;
-                text-align:center;
-            }
-
-            .ultimatePlan h3{
-                color:#730202;
-                font-size:25px;
-                font-family:"Arial Narrow", sans-serif;
-                text-align:center;
-            }
-
-            .ultimatePlan ul li{
-                color:#404040;
-                font-size:20px;
-                font-family:"Arial Narrow", sans-serif;
-                text-align:left;
-            }
-
-            .ultimatePlan img{
-                width:200px;
-                height:auto;
-            }
-
-
 
             .comparingPlans h2{
+                font-family:"Arial Narrow", sans-serif;
+                font-weight:100;
                 color:#730202;
-                font-family: "Arial Narrow", sans-serif;
-                position:absolute;
-                top:750px;
-                left:50px;
+                padding:20px;
             }
 
-            .comparingPlans table{
-                position:absolute;
-                top:850px;
-                left:100px;
+            .comparisonTable{
+                padding:20px 0px;
+                font-family:"Arial Narrow", sans-serif;
+                font-size:17.5px;
             }
 
-            .tableHeader{
-                color:#730202;
+            table{
+                border-collapse:collapse;
+                width:70%;
+                margin:0 auto;
             }
-        */
+
+            th, td{
+                border:1px solid black;
+                padding:10px 15px;
+            }
+            
+            .benefitsHeader{
+                color:#730202;
+                font-size:20px;
+                font-weight:100;
+            }
+
+            .standardHeader{
+                background-color:#D9D9D9;
+                color:#730202;
+                font-size: 20px;
+                font-weight:100;
+            }
+
+            .premiumHeader{
+                background-color:#D8B4E2;
+                color:#730202;
+                font-size:20px;
+                font-weight:100;
+            }
+
+            .ultimateHeader{
+                background-color:#F0D98C;
+                color:#730202;
+                font-size:20px;
+                font-weight:100;
+            }
+
+            .signInExistingPlan{
+                padding:10px 60px;
+            }
+
+            .signInExistingPlan h2{
+                font-family:"Arial Narrow", sans-serif;
+                color:#730202;
+                font-weight:100;
+            }
+
+            .existingFormAlignment{
+                padding:45px 200px;
+            }
+
+            .existingFormBox{
+                width:1000px;
+                height:100px;
+                background-color:#730202;
+                border-radius: 20px;
+                display:flex;
+                justify-content:center;
+                align-items: center;
+                gap:20px;
+            }
+
+            .existingFormBox input{
+                width:300px;
+                height:60px;
+            }
+
+            .existingFormBox button{
+                width:200px;
+                height:60px;
+                border-radius:20px;
+            }
+
+            .existingFormBox input{
+                text-align: center;
+                font-size:15px;
+            }
+
+            .existingFormBox label{
+                position:absolute;
+                left:-9999px;
+            }
+
+            .joinPlan h2{
+                font-family:"Arial Narrow",sans-serif;
+                color:#730202;
+                font-weight:100;
+                padding:50px 60px;
+            }
+
+            .joinPlanBox{
+                width:1000px;
+                height:450px;
+                background-color: #730202;
+                border-radius: 40px;
+                box-shadow:8px 8px 8px rgba(0,0,0,0.25);
+                display:flex;
+            }
+
+            .joinPlanAlightment{
+                padding:0px 250px;
+            }
+
+            .joinPlanTypeInputs{
+                padding:40px 60px;
+                display:flex;
+                flex-direction: column;
+                gap:20px;
+            }
+
+            .joinPlanTypeInputs input{
+                width:200px;
+                height:50px;
+                display:flex;
+                text-align: center;
+                font-size:15px;
+                border:2px solid black;
+            }
+
+            .joinPlanTypeInputs label{
+                position:absolute;
+                left:-9999px;
+            }
+
+            .joinPlanSelectPlan{
+                display:flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap:15px;
+            }
+            
+            .joinPlanSelectStandard{
+                width:250px;
+                height:60px;
+                background-color: white;
+                border:2px solid black;
+                font-family:"Arial Narrow", sans-serif;
+                color:#404040;
+                font-size:18px;
+                text-align:center;
+                display:flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+            .joinPlanSelectStandard label{
+                padding:50px;
+            }
+            
+            .joinPlanSelectStandard input[type="radio"]{
+                width:20px;
+                height:20px;
+            }
+
+            .joinPlanSelectPremium{
+                width:250px;
+                height:60px;
+                background-color: white;
+                border:2px solid black;
+                text-align:center;
+                font-family:"Arial Narrow", sans-serif;
+                color:#404040;
+                font-size:18px;
+                display:flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+            .joinPlanSelectPremium label{
+                padding:10px;
+                margin-left:40px;
+            }
+
+            .joinPlanSelectPremium input[type="radio"]{
+                width:50px;
+                height:20px;
+                margin-left:35px;
+            }
+
+            .joinPlanSelectUltimate{
+                width:250px;
+                height:60px;
+                background-color: white;
+                border:2px solid black;
+                text-align:center;
+                display:flex;
+                font-family:"Arial Narrow", sans-serif;
+                color:#404040;
+                font-size:18px;
+                justify-content: center;
+                align-items:center;
+            }
+
+            .joinPlanSelectUltimate label{
+                padding:50px;
+            }
+
+            .joinPlanSelectUltimate input[type="radio"]{
+                width:50px;
+                height:20px;
+                flex-shrink:0;
+            }
+
+            .joinPlanRecieveEmails{
+                width:250px;
+                height:80px;
+                background-color: white;
+                border:2px solid #000000;
+                color:#404040;
+                font-family:"Arial Narrow", sans-serif;
+                font-size:17px;
+                text-align:center;
+                display:flex;
+                justify-content: flex-start;
+                align-items: center;
+                gap:20px;
+            }
+            
+            .joinPlanRecieveEmails label{
+                padding:20px;
+            }
+
+            /*this is an attribute selector, im targeting checkbox*/
+            .joinPlanRecieveEmails input[type="checkbox"]{
+                width:20px;
+                height:20px;
+                flex-shrink:0; /*no shrinking?*/
+                margin-right:20px;
+                accent-color:#730202;
+            }
+
+            .joinPlanYourPlanDetails{
+                width:320px;
+                height:200px;
+                background-color: lightgrey;
+                border:3px solid white;
+                border-radius: 20px;
+                margin-top: 85px;
+                margin-left:50px;
+                flex-shrink:0;                
+            }
+
+            .joinPlanYourPlanDetails h3{
+                margin-left:20px;
+                color:#730202;
+                font-family:"Arial Narrow", sans-serif;
+                font-size: 25px;
+            }
+
+            .joinPlanYourPlanDetails p{
+                margin-left:20px;
+                color:#404040;
+                font-family:"Arial Narrow", sans-serif;
+                font-size:20px;
+            }
+
+            .joinPlanSubmit{
+                width:190px;
+                height:50px;
+                background-color: white;
+                border-radius:15px;
+                margin-left:50px;
+            }
+
+            .joinPlanRightContent{
+                display:flex;
+                flex-direction: column;
+                align-items:center;
+                gap:20px;
+            }
+
+            .confirmationEmail{
+            padding:180px 410px;
+            }
+
+            .confirmationEmailBox{
+                width:700px;
+                height:300px;
+                background-color: white;
+                border:4px solid #730202;
+                display:flex;
+                flex-direction:column;
+                justify-content: center;
+            }
+
+            .confirmationEmailBox h4{
+                font-family:"Arial Narrow", sans-serif;
+                text-align:center;
+                color:#730202;
+                font-size:25px;
+            }
+
+            .confirmationEmailBox p{
+                font-family:"Arial Narrow", sans-serif;
+                font-size:20px;
+                text-align:center;
+                margin-top:-20px;
+            }
+
+            .confirmationEmailBox button{
+                width:160px;
+                height:40px;
+                margin-left:270px;
+                margin-top:10px;
+                border-radius:10px;
+                font-family:"Arial Narrow", sans-serif;
+                color:white;
+                background-color: #730202;
+            }
+
         </STYLE>
 
     </head>
@@ -519,127 +710,208 @@
             </div>
         </section>
 
-        <!--
         <section>
             <div class="comparingPlans">
                 <h2>Comparing Plans</h2>
-                <table>
-                    <tr>
-                        <div class="tableHeader">
-                            <th>Benefits</th>
-                            <th>Standard</th>
-                            <th>Premium</th>
-                            <th>Ultimate</th>
-                        </div>
-                    </tr>
-                        
-                    <tr>
-                        <td>Price per month</td>
-                        <td>£25</td>
-                        <td>£50</td>
-                        <td>£80</td>
-                    </tr>
+                <div class="comparisonTable">
+                    <table>
+                        <tr>
+                            <div class="tableHeader">
+                                <th class="benefitsHeader">Benefits</th>
+                                <th class="standardHeader">Standard</th>
+                                <th class="premiumHeader">Premium</th>
+                                <th class="ultimateHeader">Ultimate</th>
+                            </div>
+                        </tr>
+                            
+                        <tr>
+                            <td>Price per month</td>
+                            <td>£25</td>
+                            <td>£50</td>
+                            <td>£80</td>
+                        </tr>
 
-                    <tr>
-                        <td>Price per year</td>
-                        <td>£300</td>
-                        <td>£600</td>
-                        <td>£960</td>
-                    </tr>
+                        <tr>
+                            <td>Price per year</td>
+                            <td>£300</td>
+                            <td>£600</td>
+                            <td>£960</td>
+                        </tr>
 
-                    <tr>
-                        <td>Gym access per week</td>
-                        <td>70 hours</td>
-                        <td>120 hours</td>
-                        <td>168 hours</td>
-                    </tr>
+                        <tr>
+                            <td>Gym access per week</td>
+                            <td>70 hours</td>
+                            <td>120 hours</td>
+                            <td>168 hours</td>
+                        </tr>
 
-                    <tr>
-                        <td>Group classes</td>
-                        <td><img src="x.png"></td>
-                        <td><img src="tick.png"></td>
-                        <td><img src="tick.png"></td>
-                    </tr>
+                        <tr>
+                            <td>Group classes</td>
+                            <td><img src="x.png"></td>
+                            <td><img src="tick.png"></td>
+                            <td><img src="tick.png"></td>
+                        </tr>
 
-                    <tr>
-                        <td>Personal training</td>
-                        <td><img src="x.png"></td>
-                        <td><img src="x.png"></td>
-                        <td><img src="tick.png"></td>
-                    </tr>
+                        <tr>
+                            <td>Personal training</td>
+                            <td><img src="x.png"></td>
+                            <td><img src="x.png"></td>
+                            <td><img src="tick.png"></td>
+                        </tr>
 
-                    <tr>
-                        <td>Locker</td>
-                        <td><img src="tick.png"></td>
-                        <td><img src="tick.png"></td>
-                        <td><img src="tick.png"></td>
-                    </tr>
+                        <tr>
+                            <td>Locker</td>
+                            <td><img src="tick.png"></td>
+                            <td><img src="tick.png"></td>
+                            <td><img src="tick.png"></td>
+                        </tr>
 
-                    <tr>
-                        <td>Personalised diet plan</td>
-                        <td><img src="x.png"></td>
-                        <td><img src="x.png"></td>
-                        <td><img src="tick.png"></td>
-                    </tr>
-                </table>
-            </div>
-        </section>
-        -->
-            <!--
-        <section>
-            <div class="signingExistingPlan">
-                <h2>Sign in to view your plan</h2>
-                <input type="email" placeholder="Enter email...">
-                <input type="text" placeholder="Enter password...">
-                <button id="signInButton">Submit</button>
-            </div>
-        </section>
-            -->
-
-            <!--
-        <section>
-            <div class="joinPlan">
-                <h2>Become a member of Toka Fitness! Join now to become part of our community.</h2>
-                <input type="text" placeholder="Enter forename...">
-                <input type="text" placeholder="Enter surname...">
-                <input type="email" placeholder="Enter email...">
-                <input type="text" placeholder="Enter phone number...">
-                <input type="password" placeholder="Enter password...">
-                <input type="radio" placeholder="Standard Plan">
-                <input type="radio" placeholder="Premium Plan">
-                <input type="radio" placeholder="Ultimate Plan">
-                <input type="radio" placeholder="Recieve emails about updates and new offers">
-
-                <div class="yourPlan">
-                    <p>Selected:</p>
-                    <p>£ p/m |£ p/y</p>
-                    <p>Renewal date:</p>
+                        <tr>
+                            <td>Personalised diet plan</td>
+                            <td><img src="x.png"></td>
+                            <td><img src="x.png"></td>
+                            <td><img src="tick.png"></td>
+                        </tr>
+                    </table>
                 </div>
-
-                <input type="submit" placeholder="Submit">
             </div>
         </section>
-            -->
 
-            <!--
-            <section>
-                <div class="confirmationEmail">
+        <section>
+            <form class="signInExistingPlan">
+                <h2>Sign in to view your plan</h2>
+
+                <div class="existingFormAlignment">
+                    <div class="existingFormBox">
+                        <label for="signInEmail">Email</label>
+                        <input type="email" id="signInEmail" name="email" placeholder="Enter email...">
+
+                        <label for="signInPassword">Password</label>
+                        <input type="password" id="signInPassword" name="password" placeholder="Enter password...">
+
+                        <button type="submit">Submit</button>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+
+        <section>
+            <form class="joinPlan">
+                <h2>Become a member of Toka Fitness! Join now to become part of our community.</h2>
+
+                <div class="joinPlanAlightment">
+                    <div class="joinPlanBox">
+                        <div class="joinPlanTypeInputs">
+                            <label for="enterForename">Forename</label>
+                            <input type="text" placeholder="Enter forename...">
+
+                            <label for="enterSurname">Surname</label>
+                            <input type="text" placeholder="Enter surname...">
+
+                            <label for="enterEmail">Email</label>
+                            <input type="email" placeholder="Enter email...">
+
+                            <label for="enterPhoneNumber">Phone Number</label>
+                            <input type="text" placeholder="Enter phone number...">
+
+                            <label for="enterPassword">Password</label>
+                            <input type="password" placeholder="Enter password...">
+                        </div>
+                        
+                    
+
+                        <div class="joinPlanSelectPlan">
+                            <div class="joinPlanSelectStandard">
+                                <label for="standardOption">Standard Plan</label>
+                                <input type="radio" name="planType" id="standardOption">
+                            </div>
+                            
+                            <div class="joinPlanSelectPremium">
+                                <label for="premiumOption">Premium Plan</label>
+                                <input type="radio" name="planType" id="premiumOption">
+                            </div>
+
+                            <div class="joinPlanSelectUltimate">
+                                <label for="ultimatePlan">Ultimate Plan</label>
+                                <input type="radio" name="planType" id="ultimateOption">
+                            </div>
+                            <!-- name is like an answer to a question, the question of what plan the user wants has 3 possible answers-->
+
+                            <div class="joinPlanRecieveEmails">
+                                <label for="ultimatePlan">Receive emails about updates and new offers</label>
+                                <input type="checkbox" name="recieveEmailsOption" id="emailOption">
+                            </div>
+                        </div>
+
+                        <div class="joinPlanRightContent">
+                            <div class="joinPlanYourPlanDetails">
+                                <h3>Your Plan</h3>
+                                <p>Selected:</p>
+                                <p>£ p/m |£ p/y</p>
+                                <p>Renewal date:</p>
+                            </div>
+                            <input class="joinPlanSubmit" type="submit" placeholder="Submit">
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <section>
+            <div class="confirmationEmail">
+                <div class="confirmationEmailBox">
                     <h4>Thank you, you are now a member!</h4>
                     <p>We have sent a confirmation email with your plan details.</p>
-                    <input type="button" placeholder="Go back to Home">
+                    <button>Go back to Home</button>
                 </div>
-            </section>
-            -->
+            </div>
+        </section>
 
-            <!--
-            <section>
-                <div class="footer">
-                    <img src="Toka Fitness logo.png">
-                    <h1>TOKA FITNESS</h1>
-                    <p>© 2026 Toka Fitness Ltd.</p>
+
+            <footer>
+                <div class="footerTop">
+                    <div class="footerBrand">
+                        <img src="Toka Fitness logo.png">
+                        <h2>TOKA FITNESS</h2>
+                    </div>
+                    <div class="footerInfo">
+                        <div class="footerAbout">
+                            <p>About</p>
+                            <ul>
+                                <li>About us</li>
+                                <li>Services</li>
+                                <li>Reviews</li>
+                                <li>Blog</li>
+                                <li>Careers</li>
+                            </ul>
+                        </div>
+
+                        <div class="footerContact">
+                            <p>Contact</p>
+                            <ul>
+                                <li>07102 596107</li>
+                                <li>info@tokagyms.co.uk</li>
+                                <li>Socials</li>
+                            </ul>
+                        </div>
+
+                        <div class="footerLegal">
+                            <p>Legal</p>
+                            <ul>
+                                <li>Privacy</li>
+                                <li>Terms & Services</li>
+                                <li>Cookies</li>
+                                <li>Data Protection</li>
+                            </ul>
+                        </div>
+
+                    </div>
                 </div>
-            </section>
-            -->
+                <b><p class="footerCopyright">© 2026 Toka Fitness Ltd.</p></b>
+            </footer>
+
+
         
     </body>
 
