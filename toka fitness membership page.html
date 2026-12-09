@@ -660,7 +660,6 @@
             <img src="fitness gym.png" alt="An image of a fitness image">
         </section>
 
-
         <section>
             <div class="membershipPlans">
                 <h2> Membership Plans</h2>
@@ -778,45 +777,46 @@
         </section>
 
         <section>
-            <form class="signInExistingPlan">
+            <form class="signInExistingPlan" id="signInForm"> <!-- js can find the form by using the id to locate it-->
                 <h2>Sign in to view your plan</h2>
 
                 <div class="existingFormAlignment">
                     <div class="existingFormBox">
                         <label for="signInEmail">Email</label>
-                        <input type="email" id="signInEmail" name="email" placeholder="Enter email...">
+                        <input type="email" id="signInEmail" name="email" placeholder="Enter email..." required>
 
                         <label for="signInPassword">Password</label>
-                        <input type="password" id="signInPassword" name="password" placeholder="Enter password...">
+                        <input type="password" id="signInPassword" name="password" placeholder="Enter password..." required>
 
                         <button type="submit">Submit</button>
                     </div>
                 </div>
             </form>
+            <p id="signInMessage"></p>
         </section>
 
 
         <section>
-            <form class="joinPlan">
+            <form class="joinPlan" id="joinPlanForm">
                 <h2>Become a member of Toka Fitness! Join now to become part of our community.</h2>
 
                 <div class="joinPlanAlightment">
                     <div class="joinPlanBox">
                         <div class="joinPlanTypeInputs">
                             <label for="enterForename">Forename</label>
-                            <input type="text" placeholder="Enter forename...">
+                            <input type="text" id="joinPlanForename" placeholder="Enter forename..." required>
 
                             <label for="enterSurname">Surname</label>
-                            <input type="text" placeholder="Enter surname...">
+                            <input type="text" id="joinPlanSurname" placeholder="Enter surname..." required>
 
                             <label for="enterEmail">Email</label>
-                            <input type="email" placeholder="Enter email...">
+                            <input type="email" id="joinPlanEmail" placeholder="Enter email..." required>
 
                             <label for="enterPhoneNumber">Phone Number</label>
-                            <input type="text" placeholder="Enter phone number...">
+                            <input type="text" id="joinPlanPhoneNumber" placeholder="Enter phone number..." required>
 
                             <label for="enterPassword">Password</label>
-                            <input type="password" placeholder="Enter password...">
+                            <input type="password" id="joinPlanPassword" placeholder="Enter password..." required>
                         </div>
                         
                     
@@ -824,17 +824,17 @@
                         <div class="joinPlanSelectPlan">
                             <div class="joinPlanSelectStandard">
                                 <label for="standardOption">Standard Plan</label>
-                                <input type="radio" name="planType" id="standardOption">
+                                <input type="radio" name="planType" id="standardOption" required>
                             </div>
                             
                             <div class="joinPlanSelectPremium">
                                 <label for="premiumOption">Premium Plan</label>
-                                <input type="radio" name="planType" id="premiumOption">
+                                <input type="radio" name="planType" id="premiumOption" required>
                             </div>
 
                             <div class="joinPlanSelectUltimate">
                                 <label for="ultimatePlan">Ultimate Plan</label>
-                                <input type="radio" name="planType" id="ultimateOption">
+                                <input type="radio" name="planType" id="ultimateOption" required>
                             </div>
                             <!-- name is like an answer to a question, the question of what plan the user wants has 3 possible answers-->
 
@@ -869,7 +869,7 @@
         </section>
 
 
-            <footer>
+        <footer>
                 <div class="footerTop">
                     <div class="footerBrand">
                         <img src="Toka Fitness logo.png">
@@ -909,10 +909,196 @@
                     </div>
                 </div>
                 <b><p class="footerCopyright">© 2026 Toka Fitness Ltd.</p></b>
-            </footer>
+        </footer>
 
+        <script>
+            /*
+            Js to write:
+             - signing in
+                (signing in to an existing account)
+                (signing in button)
 
+             - signing up/becoming a member
+                (entering email and password and then pressing submit creates the account and stores it in the database)
+                (entering f/s name, email, number, password. there needs to be input validation, and the email/phone number cant be used already)
+                (your plan details change based on the plan you select)
+                (submit button)
         
+            */
+
+            const signInForm = document.getElementById("signInForm");
+            /* javascript basically goes onto the page (referred to as document) and goes and find the id
+               const signInForm saves what it found under a name so that it can be used again
+               signInForm is how js refers to the form
+               */
+
+            signInForm.addEventListener("submit", function(event){
+                /*
+                    an event listener is a callback function with addEventListener() that runs a specified event (e.g. click, input, keydown) occurs on an element
+                    a callback function is a function you give to another function so it can run later, js "calls you back" when its done
+                    a callback function is executed/called back later on to complete a specific task
+
+                    basically tells js that when the form is submitted js should run the function you give it
+                    function(event){} is the function that rus when it happens. everything inside {} is its body
+                    event is iformation about what just happened?
+
+                    the syntaxs weird because its a function inside a function
+                */
+
+                event.preventDefault();
+                /*this stops the browsers normal behaviour. a form normally reloads the page when you submit it, this prevents that*/
+
+                const signInEmail = document.getElementById("signInEmail");
+                const signInPassword = document.getElementById("signInPassword");
+
+                /*checks if any of the two input boxes are empty*/
+                if (signInEmail.value === "" || signInPassword.value === ""){
+                    alert("Please fill in all fields.");
+                    return;
+                }
+                /* .value gets what the user typed, === "" checks if its blank || means or*/
+                /*checking that theres at least 1 special character and number, and upper and lower case letters*/
+
+
+
+                const password = signInPassword.value; /*so the variable contains the password values (like each character i assume)*/
+
+                /*checks password length (must be 8 characters*/
+                if (password.length < 8){
+                    alert("Password must be at least 8 characters.")
+                }
+
+                else if (password.length > 20){
+                    alert("Password must be less than 20 characters.")
+                }
+
+                else if (!/[A-Z]/.test(password)){
+                    alert("Password must contain at least one uppercase letter.");
+                }
+
+                else if (!/[a-z]/.test(password)){
+                    alert("Password must contain at least one lowercase letter.")
+                }
+
+                else if (!/[!£$%^&*@#]/.test(password)){
+                    alert("Password must contain at least one special character.")
+                }
+
+                else if(!/[123456789]/.test(password)){
+                    alert("Password must contain at least one number.")
+                }
+
+                else{
+                    console.log("User has successfully signed in.")
+                }
+
+                /* so ! means not
+                   /[]/ is called a regex, whatever that is lol
+                   so !/[]/ means not in
+                   so the id signInPassword is stored in the password variable, .test returns true or false based on if the condition has been met
+                
+                */
+
+            });
+
+            const joinPlanForm = document.getElementById("joinPlanForm");
+            joinPlanForm.addEventListener("submit", function(event){
+                event.preventDefault();
+
+                const forename = document.getElementById("joinPlanForename")
+                const surname = document.getElementById("joinPlanSurname")
+                const email = document.getElementById("joinPlanEmail")
+                const phoneNumber = document.getElementById("joinPlanPhoneNumber")
+                const password = document.getElementById("joinPlanPassword")
+
+                if (forename.value === "" ||
+                    surname.value === "" ||
+                    email.value === "" ||
+                    phoneNumber.value === "" ||
+                    password.value === ""
+                ){
+                    alert("Please fill in all fields.");
+                    return;
+                }
+
+                /*forename = the entire input element (the box on the page
+                  forename.value = all the text inside the box
+                */
+
+                if (/[123456789]/.test(forename.value)){
+                    alert("Forename should not include numbers.")
+                }
+
+                else if (/[!£$%^&*@#]/.test(forename.value)){
+                    alert("Forename should not include special characters.")
+                }
+
+                else if (forename.value.length > 15){
+                    alert("Forename should not be greater than 15 characters. Ensure that you enter an appropriate name or nickname")
+                }
+
+                else if (surname.value.length > 15){
+                    alert("Surname must be less than 15 characters.")
+                }
+
+                else if (/[123456789]/.test(surname.value)){
+                    alert("Surname should not include any numbers.")
+                }
+                 
+                else if (/[!£$%^&*@#]/.test(surname.value)){
+                    alert("Surname should not contain any special characters")
+                }
+
+                else if (/[a-z]/.test(phoneNumber.value)){
+                    alert("Phone numbers must not include letters.")
+                }
+
+                else if(/[A-Z]/.test(phoneNumber.value)){
+                    alert("Phone numbers must not include letters.")
+                }
+
+                else if (phoneNumber.value.length != 11){
+                    alert("Phone numbers must be 11 characters long.")
+                }
+
+                else if (/[!£$%^&*@#]/.test(phoneNumber.value)){
+                    alert("Phone numbers must not include any special characters.")
+                }
+
+                if (password.value.length < 8){
+                    alert("Password must be at least 8 characters.")
+                }
+
+                else if (password.value.length > 20){
+                    alert("Password must be less than 20 characters.")
+                }
+
+                else if (!/[A-Z]/.test(password.value)){
+                    alert("Password must contain at least one uppercase letter.");
+                }
+
+                else if (!/[a-z]/.test(password.value)){
+                    alert("Password must contain at least one lowercase letter.")
+                }
+
+                else if (!/[!£$%^&*@#]/.test(password.value)){
+                    alert("Password must contain at least one special character.")
+                }
+
+                else if(!/[123456789]/.test(password.value)){
+                    alert("Password must contain at least one number.")
+                }
+
+                else{
+                    console.log("User has successfully signed up.")
+                }
+            })
+
+            
+
+        </script>
+
+
     </body>
 
 </html>
