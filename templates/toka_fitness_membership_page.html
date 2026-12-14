@@ -7,7 +7,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- initial scale is the initial zoom level when the page loads-->
 
         <title> Toka Fitness | Memberships</title>
-        <link rel="icon" type="image/png" href="Toka Fitness logo.png">
+        <link rel="icon" type="image/png" href="{{url_for('static', filename='toka_fitness_logo.png')}}">
 
         <STYLE>
             body{
@@ -152,8 +152,7 @@
                 font-size:23px;
                 color:#730202;
                 font-weight:100;
-                list-style:none;
-                
+                list-style:none;    
             }
 
             .heroImage img{
@@ -371,11 +370,14 @@
             }
 
             .existingFormAlignment{
-                padding:45px 200px;
+                padding:45px 20px;
+                display:flex;
+                justify-content:center;
             }
 
             .existingFormBox{
-                width:1000px;
+                width:100%;
+                max-width:1000px;/*allows form to adjust to different screen widths without exceeding 1000px*/
                 height:100px;
                 background-color:#730202;
                 border-radius: 20px;
@@ -412,9 +414,10 @@
                 font-weight:100;
                 padding:50px 60px;
             }
-
+/*you can flexbox with just one item, i didnt know that*/
             .joinPlanBox{
-                width:1000px;
+                width:100%;/*use all available space without exceeding 1000px*/
+                max-width:1000px;
                 height:450px;
                 background-color: #730202;
                 border-radius: 40px;
@@ -423,7 +426,9 @@
             }
 
             .joinPlanAlightment{
-                padding:0px 250px;
+                padding:0px 20px;
+                display:flex;
+                justify-content:center;
             }
 
             .joinPlanTypeInputs{
@@ -527,6 +532,10 @@
                 flex-shrink:0;
             }
 
+            #selectedPlanColour, #selectedPlanPriceMonthColour, #selectedPlanPriceYearColour{
+                color:#730202;
+            }
+
             .joinPlanRecieveEmails{
                 width:250px;
                 height:80px;
@@ -596,11 +605,14 @@
             }
 
             .confirmationEmail{
-            padding:180px 410px;
+            padding:180px 20px;
+            display:flex;
+            justify-content: center;
             }
 
             .confirmationEmailBox{
-                width:700px;
+                width:100%;
+                max-width:700px;
                 height:300px;
                 background-color: white;
                 border:4px solid #730202;
@@ -634,6 +646,119 @@
                 background-color: #730202;
             }
 
+            /*this is for smaller screens
+            it tells css to only apply the following styles when the screen width is 786px or smaller
+            */
+            @media (max-width:786px){
+                header{
+                    position:sticky;
+                    display:flex;
+                    flex-direction: column;
+                    padding:10px;/*moves it up a bit*/
+                }
+
+                .tokaBrand img{
+                    width:80px;
+                    height:auto;
+                }
+
+                .tokaBrand h1{
+                    font-size:30px;
+                }
+
+                header ul{
+                    /*wrap allows nav links to move to the next line if theres not enough space*/
+                    flex-wrap:wrap;
+                    justify-content: center;
+                }
+
+                header ul li{
+                    font-size:20px;
+                }
+
+                .heroImage{
+                    width:100%;
+                    height:auto;
+                }
+
+                .planCards{
+                    display:flex;
+                    flex-direction:column;
+                }
+
+                table{
+                    width:100%;
+                    margin:0;
+                }
+
+                th,td{
+                    padding:10px;
+                    font-size:16px;
+                }
+
+                .existingFormBox{
+                    flex-direction:column;/*changes sign in inputs to appear vertically*/
+                    height:auto;/*allows the form box to grow vertically to fit its contents*/
+                    padding:20px;/*adds some space inside the red box*/
+                }
+
+                .joinPlanBox{
+                    flex-direction:column;/*moves sections underneath each other*/
+                    height:auto;/*allows the red box to grow as needed*/
+                    align-items:center;/*centers the sections horizontally*/
+                    padding:20px;/*adds space inside the box*/
+                    box-sizing:border-box;/*you cant see what this does, but apparently it prevents the padding from making that container wider than the available space*/
+                }
+
+                .joinPlanTypeInputs{
+                    padding:20px;
+                    align-items: center;
+                }
+
+                .joinPlanYourPlanDetails{
+                    margin:20px 0;
+                    width:100%;
+                    max-width:320px;
+                    box-sizing:border-box;
+                }
+
+                .joinPlanSubmit{
+                    margin-left:0;
+                }
+
+                .confirmationEmail h4{
+                    font-size:20px;
+                }
+
+                .confirmationEmail p{
+                    font-size:18px;
+                }
+
+                .confirmationEmailBox button{
+                    /*apparently auto divides the available space (thats horizontal) equally between the left and right margins*/
+                    /*10px is just the space above and below the button*/
+                    margin:10px auto;
+                }
+
+                .footerTop{
+                    flex-direction:column;
+                    align-items:center;
+                }
+
+                .footerInfo{
+                    flex-direction:column;
+                    gap:20px;
+                    padding:10px;
+                    text-align:center;
+                }
+
+                .footerCopyright{
+                    padding:20px;
+                }
+
+
+            }
+
         </STYLE>
 
     </head>
@@ -641,23 +766,23 @@
     <body>
         <header>
             <div class="tokaBrand">
-            <img src="Toka Fitness logo.png" alt="toka fitness logo">
+            <img src="{{url_for('static', filename='toka_fitness_logo.png')}}" alt="toka fitness logo">
             <h1> TOKA FITNESS</h1>
             </div>
 
             <nav>
                 <ul>
-                    <li><a href="toka fitness homepage.html">HOME</a></li>
-                    <li><a href="toka fitness classes page.html">CLASSES</a></li>
-                    <li><a href="toka fitness membership page.html">MEMBERSHIPS</a></li>
-                    <li><a href="toka fitness trainers page.html">TRAINERS</a></li>
-                    <li><a href="toka fitness contact page.html">CONTACT</a></li>
+                    <li><a href="/">HOME</a></li>
+                    <li><a href="/classes">CLASSES</a></li>
+                    <li><a href="/memberships">MEMBERSHIPS</a></li>
+                    <li><a href="/trainers">TRAINERS</a></li>
+                    <li><a href="/contact">CONTACT</a></li>
                 </ul>
             </nav>
         </header>
 
         <section class="heroImage">
-            <img src="fitness gym.png" alt="An image of a fitness image">
+            <img src="{{url_for('static', filename='fitness_gym.png')}}" alt="An image of a fitness image">
         </section>
 
         <section>
@@ -673,7 +798,7 @@
                             <li>Access to showers</li>
                             <li>Individual small locker</li>
                         </ul>
-                        <img src="standard-icons.PNG">
+                        <img src="{{url_for('static',filename='standard_icons.png')}}">
                     </div>
             
                     
@@ -687,7 +812,7 @@
                             <li>Group classes</li>
                             <li>Individual medium locker</li>
                         </ul>
-                        <img src="premium-icons.PNG">
+                        <img src="{{url_for('static',filename='premium_icons.png')}}">
                     </div>
                     
                     
@@ -703,7 +828,7 @@
                             <li>Individual large locker</li>
                             <li>Personalised diet plan</li>
                         </ul>
-                        <img src="ultimate-icons.PNG">
+                        <img src="{{url_for('static',filename='ultimate_icons.png')}}">
                     </div>
                 </div>
             </div>
@@ -746,30 +871,30 @@
 
                         <tr>
                             <td>Group classes</td>
-                            <td><img src="x.png"></td>
-                            <td><img src="tick.png"></td>
-                            <td><img src="tick.png"></td>
+                            <td><img src="{{url_for('static',filename='x.png')}}"></td>
+                            <td><img src="{{url_for('static',filename='tick.png')}}"></td>
+                            <td><img src="{{url_for('static',filename='tick.png')}}"></td>
                         </tr>
 
                         <tr>
                             <td>Personal training</td>
-                            <td><img src="x.png"></td>
-                            <td><img src="x.png"></td>
-                            <td><img src="tick.png"></td>
+                            <td><img src="{{url_for('static',filename='x.png')}}"></td>
+                            <td><img src="{{url_for('static',filename='x.png')}}"></td>
+                            <td><img src="{{url_for('static',filename='tick.png')}}"></td>
                         </tr>
 
                         <tr>
                             <td>Locker</td>
-                            <td><img src="tick.png"></td>
-                            <td><img src="tick.png"></td>
-                            <td><img src="tick.png"></td>
+                            <td><img src="{{url_for('static',filename='tick.png')}}"></td>
+                            <td><img src="{{url_for('static',filename='tick.png')}}"></td>
+                            <td><img src="{{url_for('static',filename='tick.png')}}"></td>
                         </tr>
 
                         <tr>
                             <td>Personalised diet plan</td>
-                            <td><img src="x.png"></td>
-                            <td><img src="x.png"></td>
-                            <td><img src="tick.png"></td>
+                            <td><img src="{{url_for('static',filename='x.png')}}"></td>
+                            <td><img src="{{url_for('static',filename='x.png')}}"></td>
+                            <td><img src="{{url_for('static',filename='tick.png')}}"></td>
                         </tr>
                     </table>
                 </div>
@@ -795,28 +920,30 @@
             <p id="signInMessage"></p>
         </section>
 
-
         <section>
-            <form class="joinPlan" id="joinPlanForm">
+            <!-- /creat_account is the route to the backend, POST basically sends data back to the route -->
+            <form class="joinPlan" id="joinPlanForm" action="/create_account" method="POST">
                 <h2>Become a member of Toka Fitness! Join now to become part of our community.</h2>
 
                 <div class="joinPlanAlightment">
                     <div class="joinPlanBox">
                         <div class="joinPlanTypeInputs">
+                            <!-- my inputs have name attributes because flask uses those names-->
+
                             <label for="enterForename">Forename</label>
-                            <input type="text" id="joinPlanForename" placeholder="Enter forename..." required>
+                            <input type="text" id="joinPlanForename" name="forename" placeholder="Enter forename..." required>
 
                             <label for="enterSurname">Surname</label>
-                            <input type="text" id="joinPlanSurname" placeholder="Enter surname..." required>
+                            <input type="text" id="joinPlanSurname" name="surname" placeholder="Enter surname..." required>
 
                             <label for="enterEmail">Email</label>
-                            <input type="email" id="joinPlanEmail" placeholder="Enter email..." required>
+                            <input type="email" id="joinPlanEmail" name="email" placeholder="Enter email..." required>
 
                             <label for="enterPhoneNumber">Phone Number</label>
-                            <input type="text" id="joinPlanPhoneNumber" placeholder="Enter phone number..." required>
+                            <input type="text" id="joinPlanPhoneNumber" name="phoneNumber" placeholder="Enter phone number..." required>
 
                             <label for="enterPassword">Password</label>
-                            <input type="password" id="joinPlanPassword" placeholder="Enter password..." required>
+                            <input type="password" id="joinPlanPassword" name="password" placeholder="Enter password..." required>
                         </div>
                         
                     
@@ -847,11 +974,11 @@
                         <div class="joinPlanRightContent">
                             <div class="joinPlanYourPlanDetails">
                                 <h3>Your Plan</h3>
-                                <p>Selected:</p>
-                                <p>£ p/m |£ p/y</p>
-                                <p>Renewal date:</p>
+                                <p id="selectedPlan">Selected:<span id="selectedPlanColour"></span></p>
+                                <p id="selectedPlanPrice">£ <span id="selectedPlanPriceMonthColour"></span>p/m | £ <span id="selectedPlanPriceYearColour"></span>p/y</p>
+                                <p id="selectedPlanRenewalDate">Renewal date:<span id="selectedPlanRenewalDateColour"></span></p>
                             </div>
-                            <input class="joinPlanSubmit" type="submit" placeholder="Submit">
+                            <input class="joinPlanSubmit" type="submit" value="Submit">
                         </div>
                     </div>
                 </div>
@@ -863,16 +990,15 @@
                 <div class="confirmationEmailBox">
                     <h4>Thank you, you are now a member!</h4>
                     <p>We have sent a confirmation email with your plan details.</p>
-                    <button>Go back to Home</button>
+                    <button onclick="location.href='/'">Go back to Home</button>
                 </div>
             </div>
         </section>
 
-
         <footer>
                 <div class="footerTop">
                     <div class="footerBrand">
-                        <img src="Toka Fitness logo.png">
+                        <img src="{{url_for('static', filename='toka_fitness_logo.png')}}">
                         <h2>TOKA FITNESS</h2>
                     </div>
                     <div class="footerInfo">
@@ -921,8 +1047,10 @@
              - signing up/becoming a member
                 (entering email and password and then pressing submit creates the account and stores it in the database)
                 (entering f/s name, email, number, password. there needs to be input validation, and the email/phone number cant be used already)
-                (your plan details change based on the plan you select)
-                (submit button)
+                
+            - (your plan details change based on the plan you select)
+
+            - go back to home by pressing the button after receiving your confirmation email or whatever
         
             */
 
@@ -931,7 +1059,6 @@
                const signInForm saves what it found under a name so that it can be used again
                signInForm is how js refers to the form
                */
-
             signInForm.addEventListener("submit", function(event){
                 /*
                     an event listener is a callback function with addEventListener() that runs a specified event (e.g. click, input, keydown) occurs on an element
@@ -945,7 +1072,7 @@
                     the syntaxs weird because its a function inside a function
                 */
 
-                event.preventDefault();
+                //event.preventDefault();
                 /*this stops the browsers normal behaviour. a form normally reloads the page when you submit it, this prevents that*/
 
                 const signInEmail = document.getElementById("signInEmail");
@@ -1003,7 +1130,7 @@
 
             const joinPlanForm = document.getElementById("joinPlanForm");
             joinPlanForm.addEventListener("submit", function(event){
-                event.preventDefault();
+                //event.preventDefault();
 
                 const forename = document.getElementById("joinPlanForename")
                 const surname = document.getElementById("joinPlanSurname")
@@ -1094,7 +1221,54 @@
                 }
             })
 
+            const standardPlan = document.getElementById("standardOption");
+            const premiumPlan = document.getElementById("premiumOption");
+            const ultimatePlan = document.getElementById("ultimateOption");
+
+            const planType = document.getElementById("selectedPlan");
+            const planPrice = document.getElementById("selectedPlanPrice");
+            const planRenewalDate = document.getElementById("selectedPlanRemewalDate");
+
+            const selectedPlanColour = document.getElementById("selectedPlanColour");
+            const selectedPlanPriceMonthColour = document.getElementById("selectedPlanPriceMonthColour");
+            const selectedPlanPriceYearColour = document.getElementById("selectedPlanPriceYearColour");
+
+/*
+            standardPlan.addEventListener("change", function(){
+                planType.textContent = "Selected: Standard Plan";
+                planPrice.textContent = "£25 p/m | £300 p/y";
+            });
             
+            premiumPlan.addEventListener("change", function(){
+                planType.textContent = "Selected: Premium Plan";
+                planPrice.textContent = "£50 p/m | £600 p/y"
+            });
+
+            ultimatePlan.addEventListener("change", function(){
+                planType.textContent = "Selected: Ultimate Plan";
+                planPrice.textContent = "£80 p/m | £960 p/y"
+            });
+*/
+
+            standardPlan.addEventListener("change", function(){
+                selectedPlanColour.textContent = "Standard Plan";
+                selectedPlanPriceMonthColour.textContent = "25";
+                selectedPlanPriceYearColour.textContent = "300";
+            });
+            
+            premiumPlan.addEventListener("change", function(){
+                selectedPlanColour.textContent = "Standard Plan";
+                selectedPlanPriceMonthColour.textContent = "50";
+                selectedPlanPriceYearColour.textContent = "600";
+            });
+
+            ultimatePlan.addEventListener("change", function(){
+                selectedPlanColour.textContent = "Standard Plan";
+                selectedPlanPriceMonthColour.textContent = "80";
+                selectedPlanPriceYearColour.textContent = "960";
+            });
+
+
 
         </script>
 
